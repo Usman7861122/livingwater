@@ -27,6 +27,71 @@ function redirect(location) {
   };
 }
 
+
+// ---- Old WordPress addresses -> new pages (301). Keys have no trailing slash. ----
+var OLD = {
+  '/about-us': '/about/', '/contents/about/about-us': '/about/',
+  '/about-us/management': '/about/management/', '/contents/about-us/management': '/about/management/', '/contents/about/management': '/about/management/',
+  '/about-us/our-office': '/about/our-office/', '/contents/about-us/our-office': '/about/our-office/', '/contents/about/our-office': '/about/our-office/',
+  '/about-us/sobre-nosotros': '/about/sobre-nosotros/', '/contents/about/sobre-nosotros': '/about/sobre-nosotros/',
+  '/about-us-faq': '/resources/faq/', '/contents/patient-resources/about-us-faq': '/resources/faq/',
+  '/appointment': '/contact/', '/contact-us': '/contact/', '/thank-you': '/contact/',
+  '/insurances': '/resources/insurances/', '/testimonials': '/resources/testimonials/',
+  '/accessibility-statement': '/accessibility/', '/our-terms': '/terms-of-use/', '/terms-conditions': '/terms-of-use/', '/your-privacy': '/privacy-policy/',
+  '/contents/telemedine': '/telemedicine/', '/cavities': '/dental/', '/dental/servicios-dentales': '/dental/services/', '/services/dental-services': '/dental/services/',
+  '/enhanced-care-management': '/ecm/', '/services/enhanced-care-management': '/ecm/',
+  '/locations/north-lindsay': '/locations/lindsay-medical/', '/locations/south-lindsay-dental': '/locations/lindsay-dental/', '/lindsay-ca': '/locations/lindsay-medical/',
+  '/locations/porterville': '/locations/porterville-medical/', '/locations/selma': '/locations/selma-medical/', '/locations/visalia': '/locations/visalia-medical/',
+  '/services/mental-health-services-counseling': '/services/behavioral-health/', '/services/nutrition-lifestyle-health': '/services/weight-loss-management/',
+  '/services/obstetrics-and-gynecology-obgyn': '/services/obgyn/', '/services/telemedicine-specialist': '/telemedicine/', '/services/walk-in-clinic': '/services/virtual-urgent-care/',
+  '/services/covid-testing': '/services/family-medicine/', '/services/covid-vaccine': '/services/family-medicine/', '/services/clinica-agua-viva-rural-health-clinic': '/services/',
+  '/providers/family-medicine': '/services/family-medicine/', '/providers/dental-2': '/dental/', '/providers/obgyn': '/services/obgyn/', '/providers/pediatrician': '/services/pediatric-care/', '/providers/podiatry': '/services/foot-care/',
+  '/providers/oscar-campos-d-c': '/providers/', '/providers/vivianne-currier-p-a-c': '/providers/', '/provider': '/providers/',
+  '/articles': '/blog/', '/category/articles': '/blog/', '/category/important': '/blog/', '/category/uncategorized': '/blog/', '/category/uncategorized/page/2': '/blog/', '/author/daniel': '/blog/',
+  '/dont-let-diabetes-sneak-up-on-you-learn-to-recognize-the-early-signs': '/blog/early-signs-of-diabetes/',
+  '/back-to-school-beyond-pediatric-wellness': '/blog/pediatric-wellness-checkup-woodlake/',
+  '/blog/back-to-school-health-checklist-pediatric-care-with-jose-and-alma-corvera-in-woodlake': '/blog/pediatric-wellness-checkup-woodlake/',
+  '/all-about-virtual-urgent-care': '/services/virtual-urgent-care/', '/blog/all-about-virtual-urgent-care': '/services/virtual-urgent-care/',
+  '/what-can-remote-patient-monitoring-do-for-me': '/services/remote-patient-monitoring/', '/blog/who-should-consider-remote-patient-monitoring': '/services/remote-patient-monitoring/',
+  '/blog/who-should-consider-chronic-care-management': '/services/chronic-care-management/',
+  '/the-importance-of-your-annual-physical': '/services/annual-wellness-visit/', '/blog/4-ways-annual-physicals-change-as-you-age': '/services/annual-wellness-visit/',
+  '/why-regular-dental-checkups-matter-protecting-your-smile-at-every-age': '/dental/', '/family-dental-care-in-central-california-why-choosing-the-right-dentist-matters-for-your-entire-family': '/dental/',
+  '/blog/whole-body-wellness-begins-in-the-mouth-insights-from-dr-alma-snchez': '/dental/',
+  '/spanish-speaking-family-doctor-in-porterville-ca': '/locations/porterville-medical/',
+  '/family-medicine-in-porterville-ca-virtual-urgent-care-diabetes-support-wellness-visits': '/locations/porterville-medical/',
+  '/preventive-primary-care-in-visalia-ca-annual-wellness-visits-chronic-disease-management': '/locations/visalia-medical/',
+  '/primary-care-in-selma-ca-asthma-diabetes-care-pediatrics-and-virtual-visits': '/locations/selma-medical/',
+  '/healthcare-close-to-home-across-central-california': '/locations/', '/your-healthcare-home-medical-dental-family-care-at-living-water-clinic': '/about/',
+  '/high-blood-pressure-early-signs-risks-and-where-to-get-care-in-fresno-ca': '/services/family-medicine/',
+  '/cold-flu-or-something-more-when-to-seek-medical-care-in-hanford-ca': '/services/virtual-urgent-care/',
+  '/5-reasons-to-consider-a-telehealth-consultation': '/telemedicine/', '/staying-covid-free-with-telehealth': '/telemedicine/', '/telehealth-for-womens-wellness': '/telemedicine/',
+  '/blog/the-benefits-of-telemedicine': '/telemedicine/', '/blog/manage-your-medication-without-seeing-the-doctor-in-person': '/telemedicine/',
+  '/7-tips-for-exercising-outdoors-when-you-have-asthma': '/services/asthma/', '/dont-risk-getting-the-flu-this-winter-get-vaccinated': '/blog/',
+  '/whats-included-in-our-newborn-care': '/services/pediatric-care/', '/blog/whats-included-in-our-newborn-care': '/services/pediatric-care/',
+  '/make-this-the-year-that-you-attain-and-maintain-your-goal-weight-with-our-help': '/services/weight-loss-management/',
+  '/blog/make-this-the-year-that-you-attain-and-maintain-your-goal-weight-with-our-help': '/services/weight-loss-management/',
+  '/blog/5-reasons-to-avoid-fad-diets-for-weight-loss': '/services/weight-loss-management/', '/blog/the-dangers-of-being-overweight': '/services/weight-loss-management/',
+  '/blog/what-happens-to-your-health-after-losing-your-first-few-pounds': '/services/weight-loss-management/', '/blog/why-you-should-prioritize-maintaining-a-healthy-weight': '/services/weight-loss-management/',
+  '/blog/how-to-nurture-your-mental-health-through-the-holidays': '/services/behavioral-health/', '/blog/supporting-mental-wellness-meet-lcsws-christina-arias-and-marian-aguwa': '/services/behavioral-health/'
+};
+var PROVIDERS = ['abbas-hasnain','aeysha-walden','alma-corvera','alma-sanchez','ana-rosa-celaya','andy-phan','angelina-neria','arthur-molina','brianna-edwards','christina-arias','ciara-lopez','daniela-rangel','erick-madrigal','guadalupe-lemus','jairo-sepulveda','jerry-neria','joel-asunto','jose-corvera','jose-salas','judith-bayardo-guzman','kathan-shah','leslee-heuer','mahmoud-omari','marian-aguwa','marilyn-perez','mario-alberto-ochoa','mario-celaya','martha-guzman','martha-moreno','michele-millan-patterson','noel-guido','osvaldo-gutierrez','ranjeet-bajwa','robyn-kim','ronald-ybarra','sreedhar-adapa','stella-tam','tahmores-matin'];
+var NEW_BLOG = ['asthma-simple-steps-to-breathe-easier','back-and-neck-pain-when-to-see-a-chiropractor','bilingual-diabetes-doctor-porterville','child-ear-pain-lindsay','early-signs-of-diabetes','eye-exams-for-the-whole-family','hand-cut-stitches-urgent-care-porterville','pediatric-wellness-checkup-woodlake','when-to-use-virtual-urgent-care','yearly-wellness-visit-why-it-matters'];
+
+function oldTarget(uri) {
+  var key = uri.replace(/\/{2,}/g, '/').toLowerCase().replace(/\/$/, '');
+  if (OLD[key]) return OLD[key];
+  if (/^\/testimonials\/[0-9]+$/.test(key)) return '/resources/testimonials/';
+  var m = key.match(/^\/(providers?)\/([a-z0-9-]+)$/);
+  if (m) {
+    for (var i = 0; i < PROVIDERS.length; i++) {
+      if (m[2] === PROVIDERS[i] || m[2].indexOf(PROVIDERS[i] + '-') === 0) return '/providers/' + PROVIDERS[i] + '/';
+    }
+  }
+  var b = key.match(/^\/blog\/([a-z0-9-]+)$/);
+  if (b && NEW_BLOG.indexOf(b[1]) === -1) return '/blog/';
+  return '';
+}
+
 function handler(event) {
   var request = event.request;
   var uri = request.uri;
@@ -35,6 +100,9 @@ function handler(event) {
   var hasExtension = /\.[A-Za-z0-9]{1,8}$/.test(uri);
 
   if (uri === '/sitemap_index.xml') return redirect('https://' + HOST + '/sitemap-index.xml');
+
+  var moved = oldTarget(uri);
+  if (moved) return redirect('https://' + HOST + moved);
 
   // Pretty path with exactly one trailing slash, no double slashes.
   var path = uri.replace(/\/{2,}/g, '/');
