@@ -18,7 +18,7 @@ export default defineConfig({
     react(),
     sitemap({
       // No 404 or legacy URLs in the sitemap.
-      filter: (page) => !/\/404\/?$/.test(page) && !/\/contact(\/|$)/.test(page),
+      filter: (page) => !/\/404\/?$/.test(page) && !/\/contact\/.+/.test(page),
       serialize(item) {
         const m = item.url.match(/\/blog\/([^/]+)\/$/);
         const d = m && postDates[m[1]];
