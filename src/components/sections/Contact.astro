@@ -85,6 +85,8 @@ const clinics = [...locations.filter((x) => x.type === 'Medical'), ...locations.
       const r = await fetch(form.dataset.endpoint || '', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...d, lang: es() ? 'es' : 'en', page: location.href }) });
       if (!r.ok) throw new Error(String(r.status));
       form.reset();
+      (window as any).dataLayer = (window as any).dataLayer || [];
+      (window as any).dataLayer.push({ event: 'contact_form_submit', form_name: 'get_in_touch' });
       if (status) status.hidden = true;
       const dlg = document.getElementById('cf-thanks') as HTMLDialogElement | null;
       if (dlg && typeof dlg.showModal === 'function') dlg.showModal(); else say('Thank you. We received your message and will call you back within one business day.', 'Gracias. Recibimos su mensaje y le llamaremos en un día hábil.');

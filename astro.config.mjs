@@ -28,7 +28,6 @@ export default defineConfig({
     }),
   ],
   redirects: {
-    '/contact': '/locations',
     ...Object.fromEntries(ids.map((id) => [`/contact/${id}`, `/locations/${id}`])),
   },
   vite: {

@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import Contact from '../components/sections/Contact.astro';
+import Locations from '../components/sections/Locations.astro';
+---
+<BaseLayout title="Contact Us | Living Water Clinic" description="Contact Living Water Clinic. Send us a message or call the clinic nearest you in Tulare and Fresno Counties, California." solidHeader>
+  <PageHero crumbs={[['Home', '/'], ['Contact']]} eyebrow="Contact" title="Contact <em>Living Water Clinic</em>" text="Send us a message and we will call you back, or call the clinic nearest you." />
+  <Contact />
+  <Locations />
+</BaseLayout>

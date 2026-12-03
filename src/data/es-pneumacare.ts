@@ -54,6 +54,9 @@ export const pneumacareEs: Record<string, string> = {
 };
 
 export const auditEs: Record<string, string> = {
+  'Contact Us | Living Water Clinic': 'Contáctenos | Living Water Clinic',
+  'Contact <em>Living Water Clinic</em>': 'Contacte a <em>Living Water Clinic</em>',
+  'Send us a message and we will call you back, or call the clinic nearest you.': 'Envíenos un mensaje y le llamaremos, o llame a la clínica más cercana.',
   'When to seek medical care': 'Cuándo buscar atención médica',
   'What to expect during your visit': 'Qué esperar durante su visita',
   'Podiatry services at our Lindsay clinic.': 'Servicios de podología en nuestra clínica de Lindsay.',
