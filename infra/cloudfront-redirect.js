@@ -75,7 +75,6 @@ var OLD = {
   '/blog/how-to-nurture-your-mental-health-through-the-holidays': '/services/behavioral-health/', '/blog/supporting-mental-wellness-meet-lcsws-christina-arias-and-marian-aguwa': '/services/behavioral-health/'
 };
 var PROVIDERS = ['abbas-hasnain','aeysha-walden','alma-corvera','alma-sanchez','ana-rosa-celaya','andy-phan','angelina-neria','arthur-molina','brianna-edwards','christina-arias','ciara-lopez','daniela-rangel','erick-madrigal','guadalupe-lemus','jairo-sepulveda','jerry-neria','joel-asunto','jose-corvera','jose-salas','judith-bayardo-guzman','kathan-shah','leslee-heuer','mahmoud-omari','marian-aguwa','marilyn-perez','mario-alberto-ochoa','mario-celaya','martha-guzman','martha-moreno','michele-millan-patterson','noel-guido','osvaldo-gutierrez','ranjeet-bajwa','robyn-kim','ronald-ybarra','sreedhar-adapa','stella-tam','tahmores-matin'];
-var NEW_BLOG = ['asthma-simple-steps-to-breathe-easier','back-and-neck-pain-when-to-see-a-chiropractor','bilingual-diabetes-doctor-porterville','child-ear-pain-lindsay','early-signs-of-diabetes','eye-exams-for-the-whole-family','hand-cut-stitches-urgent-care-porterville','pediatric-wellness-checkup-woodlake','when-to-use-virtual-urgent-care','yearly-wellness-visit-why-it-matters'];
 
 function oldTarget(uri) {
   var key = uri.replace(/\/{2,}/g, '/').toLowerCase().replace(/\/$/, '');
@@ -87,8 +86,6 @@ function oldTarget(uri) {
       if (m[2] === PROVIDERS[i] || m[2].indexOf(PROVIDERS[i] + '-') === 0) return '/providers/' + PROVIDERS[i] + '/';
     }
   }
-  var b = key.match(/^\/blog\/([a-z0-9-]+)$/);
-  if (b && NEW_BLOG.indexOf(b[1]) === -1) return '/blog/';
   return '';
 }
 
