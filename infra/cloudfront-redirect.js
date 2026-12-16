@@ -83,6 +83,7 @@ function oldTarget(uri) {
   var m = key.match(/^\/(providers?)\/([a-z0-9-]+)$/);
   if (m) {
     for (var i = 0; i < PROVIDERS.length; i++) {
+      if (m[1] === 'providers' && m[2] === PROVIDERS[i]) return '';
       if (m[2] === PROVIDERS[i] || m[2].indexOf(PROVIDERS[i] + '-') === 0) return '/providers/' + PROVIDERS[i] + '/';
     }
   }
