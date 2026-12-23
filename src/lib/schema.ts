@@ -88,3 +88,49 @@ export const physicianSchema = (p: { slug: string; name: string; creds: string; 
     mainEntityOfPage: url,
   };
 };
+
+/** Pages that have no other structured data. They get WebPage + BreadcrumbList (and AboutPage / ContactPage where it fits). */
+const AUTO_PATHS = new Set([
+  '/about-us/pneumacare-partnership/', '/about-us/pneumacare-partnership/telemedicine/', '/about/', '/about/ob-gyn-careers/',
+  '/about/management/', '/about/our-office/', '/about/sobre-nosotros/', '/accessibility/', '/cookie-policy/', '/contact/',
+  '/dental/', '/dental/services/', '/medical-disclaimer/', '/nondiscrimination/', '/notice-of-privacy-practices/',
+  '/privacy-policy/', '/resources/pricing/', '/resources/insurances/', '/resources/testimonials/',
+  '/services/behavioral-health-integration/', '/services/chronic-care-management/', '/services/internal-medicine/',
+  '/services/mobile-clinic/', '/services/workers-compensation/', '/terms-of-use/', '/telemedicine/',
+]);
+const NAMES: Record<string, string> = {
+  about: 'About', 'about-us': 'About Us', 'pneumacare-partnership': 'PneumaCare Partnership', telemedicine: 'Telemedicine',
+  'ob-gyn-careers': 'OB-GYN Careers', management: 'Management', 'our-office': 'Our Office', 'sobre-nosotros': 'Sobre Nosotros',
+  dental: 'Dental', services: 'Services', resources: 'Resources', pricing: 'Pricing', insurances: 'Insurances',
+  testimonials: 'Testimonials', contact: 'Contact', 'behavioral-health-integration': 'Behavioral Health Integration',
+  'chronic-care-management': 'Chronic Care Management', 'internal-medicine': 'Internal Medicine', 'mobile-clinic': 'Mobile Clinic',
+  'workers-compensation': "Workers' Compensation", accessibility: 'Accessibility', 'cookie-policy': 'Cookie Policy',
+  'medical-disclaimer': 'Medical Disclaimer', nondiscrimination: 'Nondiscrimination', 'notice-of-privacy-practices': 'Notice of Privacy Practices',
+  'privacy-policy': 'Privacy Policy', 'terms-of-use': 'Terms of Use',
+};
+const SKIP = new Set(['about-us']); // no page of its own: left out of the breadcrumb trail
+
+export const pageSchema = (path: string, title: string, description: string, lang: string) => {
+  if (!AUTO_PATHS.has(path)) return null;
+  const url = abs(path);
+  const segs = path.split('/').filter(Boolean);
+  const crumbs = [{ name: lang === 'es' ? 'Inicio' : 'Home', item: abs('/') }];
+  segs.forEach((seg, i) => {
+    if (SKIP.has(seg)) return;
+    crumbs.push({ name: NAMES[seg] ?? seg, item: abs('/' + segs.slice(0, i + 1).join('/') + '/') });
+  });
+  const type = path === '/contact/' ? 'ContactPage' : path.startsWith('/about/') && path !== '/about/ob-gyn-careers/' || path === '/about/' ? 'AboutPage' : 'WebPage';
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': type, '@id': `${url}#webpage`, url, name: title, description, inLanguage: lang,
+        isPartOf: { '@id': websiteId }, about: { '@id': orgId }, breadcrumb: { '@id': `${url}#breadcrumb` },
+      },
+      {
+        '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`,
+        itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.item })),
+      },
+    ],
+  };
+};

@@ -14,9 +14,10 @@ import Locations from '../components/sections/Locations.astro';
 import Contact from '../components/sections/Contact.astro';
 import { homeSchema } from '../lib/schema';
 import { site } from '../data/site';
+const homeDesc = 'Faith-based family medicine, dental and urgent care in Porterville, Lindsay, Woodlake, Selma and Visalia, California. Se habla español. Book online.';
 ---
 
-<BaseLayout dots>
+<BaseLayout dots title="Living Water Clinic | Family Medicine, Dental & Urgent Care" description={homeDesc}>
   <Fragment slot="head">
     <link rel="preload" as="image" type="image/avif" href="/images/hero/hero-1440.avif" imagesrcset="/images/hero/hero-640.avif 640w, /images/hero/hero-1024.avif 1024w, /images/hero/hero-1440.avif 1440w, /images/hero/hero-1920.avif 1920w" imagesizes="100vw" fetchpriority="high" />
    <script type="application/ld+json" set:html={JSON.stringify(homeSchema(site.description))} /></Fragment>
